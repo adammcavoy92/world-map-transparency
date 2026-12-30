@@ -11,7 +11,7 @@ import net.runelite.api.KeyCode;
 import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.FocusChanged;
 import net.runelite.api.widgets.Widget;
-import net.runelite.api.widgets.WidgetInfo;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.input.MouseManager;
@@ -75,9 +75,8 @@ public final class TransparencyPlugin extends Plugin {
         changed.clear();
         active=null;
     }
-    @SuppressWarnings("deprecation")
     private Widget map() {
-        Widget w=client.getWidget(WidgetInfo.WORLD_MAP_VIEW);
+        Widget w=client.getWidget(InterfaceID.Worldmap.MAP_CONTAINER);
         return w==null || w.isHidden() ? null : w;
     }
     @Subscribe public void onClientTick(ClientTick e) {
