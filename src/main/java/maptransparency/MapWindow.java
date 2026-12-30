@@ -14,6 +14,7 @@ import net.runelite.client.input.MouseWheelListener;
 // Only the owned, in-client Reimagined window is eligible. No private
 // fields, external plugin dependencies, OS hooks or synthetic game input.
 final class MapWindow extends net.runelite.client.input.MouseAdapter implements MouseWheelListener {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(MapWindow.class);
     private final Canvas canvas;
     private final Timer timer=new Timer(32,e->update());
     volatile boolean pass,stopped;
@@ -158,7 +159,7 @@ final class MapWindow extends net.runelite.client.input.MouseAdapter implements 
             if (!shaped) { win.setShape(sliver()); shaped=true; }
         } catch (RuntimeException ex) {
             if (!warned) {
-                System.err.println("World Map Transparency 1.0.0: "+ex.getClass().getSimpleName());
+                LOG.warn("Unable to update the Reimagined map window", ex);
                 warned=true;
             }
             reset();
